@@ -1,0 +1,110 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net35</TargetFramework>
+    <AssemblyName>NaturalResourcesBrush</AssemblyName>
+    <RootNamespace>NaturalResourcesBrush</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <LangVersion>7.3</LangVersion>
+    <!-- Game folder: change this one line if needed -->
+    <GameDir>D:\Games\Cities Skylines 1.17</GameDir>
+    <!-- Where the game loads local mods from on this machine -->
+    <ModDir>$(GameDir)\Files\Mods\NaturalResourcesBrush</ModDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameDir)\Cities_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ColossalManaged">
+      <HintPath>$(GameDir)\Cities_Data\Managed\ColossalManaged.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ICities">
+      <HintPath>$(GameDir)\Cities_Data\Managed\ICities.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameDir)\Cities_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="API\IEltPlugin.cs" />
+    <Compile Include="API\Plugins.cs" />
+    <Compile Include="Detours\BeautificationPanelDetour.cs" />
+    <Compile Include="Detours\BrushOptionPanelDetour.cs" />
+    <Compile Include="Detours\LandscapingPanelDetour.cs" />
+    <Compile Include="Detours\LevelHeightOptionPanelDetour.cs" />
+    <Compile Include="Detours\TerrainPanelDetour.cs" />
+    <Compile Include="Detours\TerrainToolDetour.cs" />
+    <Compile Include="Detours\TreeToolDetour.cs" />
+    <Compile Include="Detours\UndoTerrainOptionPanelDetour.cs" />
+    <Compile Include="Detours\WaterToolDetour.cs" />
+    <Compile Include="LoadingExtension.cs" />
+    <Compile Include="Mod.cs" />
+    <Compile Include="NaturalResourcesBrush.cs" />
+    <Compile Include="Options.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UI.cs" />
+    <Compile Include="TranslationFramework\Language.cs" />
+    <Compile Include="TranslationFramework\TranslatableAttribute.cs" />
+    <Compile Include="TranslationFramework\Translation.cs" />
+    <Compile Include="TranslationFramework\Util.cs" />
+    <Compile Include="Utils\ToolbarButtonSpawner.cs" />
+    <Compile Include="Utils\UIUtil.cs" />
+    <Compile Include="Utils\Util.cs" />
+    <!-- Bundled frameworks (git submodules): compiled into the same assembly -->
+    <Compile Include="OptionsFramework\Attibutes\AbstractOptionsAttribute.cs" />
+    <Compile Include="OptionsFramework\Attibutes\ButtonAttribute.cs" />
+    <Compile Include="OptionsFramework\Attibutes\CheckboxAttribute.cs" />
+    <Compile Include="OptionsFramework\Attibutes\DontTranslateDescriptionAttribute.cs" />
+    <Compile Include="OptionsFramework\Attibutes\DropDownAttribute.cs" />
+    <Compile Include="OptionsFramework\Attibutes\HideConditionAttribute.cs" />
+    <Compile Include="OptionsFramework\Attibutes\LabelAttribute.cs" />
+    <Compile Include="OptionsFramework\Attibutes\OptionsAttribute.cs" />
+    <Compile Include="OptionsFramework\Attibutes\SliderAttribute.cs" />
+    <Compile Include="OptionsFramework\Attibutes\TextFieldAttribute.cs" />
+    <Compile Include="OptionsFramework\Extensions\CommonExtensions.cs" />
+    <Compile Include="OptionsFramework\Extensions\UIHelperBaseExtensions.cs" />
+    <Compile Include="OptionsFramework\OptionsWrapper.cs" />
+    <Compile Include="OptionsFramework\Util.cs" />
+    <Compile Include="RedirectionFramework\AssemblyRedirector.cs" />
+    <Compile Include="RedirectionFramework\Attributes\IgnoreConditionAttribute.cs" />
+    <Compile Include="RedirectionFramework\Attributes\IgnoreConditions\DisableAttribute.cs" />
+    <Compile Include="RedirectionFramework\Attributes\RedirectAttribute.cs" />
+    <Compile Include="RedirectionFramework\Attributes\RedirectMethodAttribute.cs" />
+    <Compile Include="RedirectionFramework\Attributes\RedirectReverseAttribute.cs" />
+    <Compile Include="RedirectionFramework\Attributes\TargetTypeAttribute.cs" />
+    <Compile Include="RedirectionFramework\Extensions\TypeExtension.cs" />
+    <Compile Include="RedirectionFramework\RedirectionHelper.cs" />
+    <Compile Include="RedirectionFramework\RedirectionUtil.cs" />
+    <Compile Include="RedirectionFramework\Redirector.cs" />
+    <Compile Include="RedirectionFramework\Tuple.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="resources\TerrainDitch.png" />
+    <EmbeddedResource Include="resources\TerrainDitchDisabled.png" />
+    <EmbeddedResource Include="resources\TerrainDitchFocused.png" />
+    <EmbeddedResource Include="resources\TerrainDitchHovered.png" />
+    <EmbeddedResource Include="resources\TerrainDitchPressed.png" />
+  </ItemGroup>
+
+  <Target Name="DeployToGameMods" AfterTargets="Build">
+    <ItemGroup>
+      <LocaleFiles Include="$(MSBuildProjectDirectory)\Locale\*.xml" />
+    </ItemGroup>
+    <MakeDir Directories="$(ModDir);$(ModDir)\Locale" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModDir)" />
+    <Copy SourceFiles="@(LocaleFiles)" DestinationFolder="$(ModDir)\Locale" />
+  </Target>
+</Project>

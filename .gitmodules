@@ -1,0 +1,8 @@
+[submodule "NaturalResourcesBrush/OptionsFramework"]
+	path = NaturalResourcesBrush/OptionsFramework
+	url = https://github.com/earalov/OptionsFramework.git
+	branch = customization/Skylines-NaturalResourcesBrush
+[submodule "NaturalResourcesBrush/RedirectionFramework"]
+	path = NaturalResourcesBrush/RedirectionFramework
+	url = https://github.com/earalov/RedirectionFramework.git
+	branch = customization/Skylines-NaturalResourcesBrush
