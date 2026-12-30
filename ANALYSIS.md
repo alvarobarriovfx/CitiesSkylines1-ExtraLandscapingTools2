@@ -1,6 +1,5 @@
 # Análisis del proyecto: Extra Landscaping Tools (NaturalResourcesBrush)
 
-> Documento de handoff para que otra IA retome el trabajo. Fecha: 2026-12-30.
 > Proyecto: mod de Cities: Skylines 1, código C# (.NET 3.5), obsoleto/desactualizado.
 
 ## Qué es el mod
